@@ -10,10 +10,9 @@ sin servidor propio y sin clave obligatoria.
 
 ## Instalar sin el PC
 
-Cada cambio en `main` se compila en GitHub Actions y el APK queda en
-[Releases → ultima](https://github.com/davidsant7e/el-carro-android/releases/tag/ultima).
-Desde el celular se descarga **el-carro.apk** y se instala. El PC y GitHub firman con la misma llave de prueba
-(`firma/`), así que se puede instalar uno encima del otro sin perder datos.
+Cada cambio en `main` se compila en GitHub Actions y el APK firmado queda en la
+[Release OTA pública](https://github.com/el-ermitanho/el-ermitanho.github.io/releases/download/el-carro-ultima/el-carro.apk).
+Detalles de firma y publicación en [docs/ota.md](docs/ota.md).
 
 ## Varias paradas
 
