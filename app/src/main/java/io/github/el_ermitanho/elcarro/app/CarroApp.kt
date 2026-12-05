@@ -7,6 +7,8 @@ import org.osmdroid.config.Configuration
 
 class CarroApp : Application() {
     override fun onCreate() {
+        // Antes que nada: traer los datos de la app vieja si migrar-apps.bat los dejó listos.
+        Migracion.importar(this)
         super.onCreate()
         // Mapa de OpenStreetMap: identificar la app y guardar los mosaicos en la caché propia
         // (no hace falta permiso de almacenamiento).
