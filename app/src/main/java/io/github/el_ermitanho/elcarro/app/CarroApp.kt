@@ -7,8 +7,9 @@ import org.osmdroid.config.Configuration
 
 class CarroApp : Application() {
     override fun onCreate() {
-        // Antes que nada: traer los datos de la app vieja si migrar-apps.bat los dejó listos.
-        Migracion.importar(this)
+        // La migración desde la app vieja ya terminó (auditoría del 6 dic): se borra la copia que pudo quedar
+        // en el almacenamiento externo, que en Android 8-10 otras apps podían leer o reemplazar.
+        runCatching { java.io.File(getExternalFilesDir(null), "migracion").takeIf { it.exists() }?.deleteRecursively() }
         super.onCreate()
         // Mapa de OpenStreetMap: identificar la app y guardar los mosaicos en la caché propia
         // (no hace falta permiso de almacenamiento).
