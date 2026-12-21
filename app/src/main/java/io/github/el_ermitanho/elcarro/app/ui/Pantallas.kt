@@ -57,6 +57,7 @@ import io.github.el_ermitanho.elcarro.app.nucleo.Preferencias
 import io.github.el_ermitanho.elcarro.app.nucleo.RutaMostrada
 import io.github.el_ermitanho.elcarro.app.nucleo.Vehiculo
 import kotlin.math.roundToInt
+import io.github.el_ermitanho.arcanos.ui.Arcanos
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,8 +76,8 @@ fun PantallaPrincipal(
         topBar = {
             TopAppBar(
                 title = { Text("VII · El Carro") },
-                actions = { TextButton(onClick = { ajustes = true }) { Text("Ajustes", color = Durazno) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AzulNoche, titleContentColor = Durazno),
+                actions = { TextButton(onClick = { ajustes = true }) { Text("Ajustes", color = Arcanos.colores.durazno) } },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Arcanos.colores.noche, titleContentColor = Arcanos.colores.durazno),
             )
         },
         snackbarHost = { SnackbarHost(snack) },

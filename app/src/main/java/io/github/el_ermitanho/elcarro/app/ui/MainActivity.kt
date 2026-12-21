@@ -15,6 +15,11 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.el_ermitanho.elcarro.app.datos.Ubicacion
+import io.github.el_ermitanho.arcanos.ui.ArcanosTema
+import io.github.el_ermitanho.arcanos.ui.arcanosFamiliasGoogle
+import io.github.el_ermitanho.elcarro.app.R
+
+private val familias by lazy { arcanosFamiliasGoogle(R.array.arcanos_fuentes_certs) }
 
 class MainActivity : ComponentActivity() {
     private val vm: CarroViewModel by viewModels()
@@ -30,7 +35,7 @@ class MainActivity : ComponentActivity() {
         }
         if (savedInstanceState == null) recibir(intent)
         setContent {
-            TemaCarro {
+            ArcanosTema(familias = familias) {
                 val e by vm.estado.collectAsStateWithLifecycle()
                 PantallaPrincipal(e, vm, pegar = ::portapapeles, abrir = ::abrir)
             }

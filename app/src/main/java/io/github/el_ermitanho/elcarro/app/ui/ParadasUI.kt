@@ -35,7 +35,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.el_ermitanho.elcarro.app.nucleo.Parada
 import io.github.el_ermitanho.elcarro.app.nucleo.Visita
 import java.time.Instant
@@ -43,6 +42,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
+import io.github.el_ermitanho.arcanos.ui.Arcanos
 
 private val formatoHora = DateTimeFormatter.ofPattern("h:mm a", Locale.forLanguageTag("es-CO"))
 
@@ -55,7 +55,7 @@ fun LazyListScope.seccionParadas(e: Estado, vm: CarroViewModel, abrir: (String) 
     // Estás en una de las paradas: ofrecer salir y recalcular lo que falta.
     e.estasEn?.let { p ->
         item {
-            Surface(color = Durazno.copy(alpha = 0.35f), shape = RoundedCornerShape(12.dp), modifier = Modifier.padding(horizontal = 12.dp)) {
+            Surface(color = Arcanos.colores.durazno.copy(alpha = 0.35f), shape = RoundedCornerShape(12.dp), modifier = Modifier.padding(horizontal = 12.dp)) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Estás en: ${p.lugar.nombre ?: "una parada"}", fontWeight = FontWeight.Bold)
                     Text("Cuando vayas a salir, recalculo el orden y las horas de lo que falta desde aquí y desde la hora de ese momento.",
@@ -143,10 +143,10 @@ fun LazyListScope.seccionParadas(e: Estado, vm: CarroViewModel, abrir: (String) 
 @Composable
 private fun ResumenItinerario(e: Estado) {
     val it = e.itinerario ?: return
-    Card(colors = CardDefaults.cardColors(containerColor = AzulNoche)) {
+    Card(colors = CardDefaults.cardColors(containerColor = Arcanos.colores.noche)) {
         Column(Modifier.fillMaxWidth().padding(12.dp)) {
-            Text("Calculado a las ${hora(it.inicio)} · ${it.visitas.size} paradas", color = Durazno, style = MaterialTheme.typography.labelMedium)
-            Text("Terminas a las ${hora(it.fin)}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+            Text("Calculado a las ${hora(it.inicio)} · ${it.visitas.size} paradas", color = Arcanos.colores.durazno, style = MaterialTheme.typography.labelMedium)
+            Text("Terminas a las ${hora(it.fin)}", color = Color.White, style = MaterialTheme.typography.titleMedium)
             Text(
                 "Manejando ${duracion(it.segundosViaje)} · en paradas ${duracion(it.minutosEnParadas * 60.0)} · ${"%.1f".format(it.metros / 1000)} km",
                 color = Color.White, style = MaterialTheme.typography.bodySmall,
@@ -159,13 +159,13 @@ private fun ResumenItinerario(e: Estado) {
 private fun TarjetaParada(p: Parada, numero: Int?, v: Visita?, vm: CarroViewModel, abrir: (String) -> Unit) {
     Card(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-        border = if (numero == 1 && !p.visitada) BorderStroke(2.dp, Durazno) else null,
+        border = if (numero == 1 && !p.visitada) BorderStroke(2.dp, Arcanos.colores.durazno) else null,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (p.visitada) 0.25f else 0.5f)),
     ) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(26.dp).background(if (p.visitada) Color.Gray else AzulNoche, CircleShape), contentAlignment = Alignment.Center) {
-                    Text(if (p.visitada) "✓" else numero?.toString() ?: "•", color = Durazno, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Box(Modifier.size(26.dp).background(if (p.visitada) Color.Gray else Arcanos.colores.noche, CircleShape), contentAlignment = Alignment.Center) {
+                    Text(if (p.visitada) "✓" else numero?.toString() ?: "•", color = Arcanos.colores.durazno, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(p.lugar.nombre ?: p.lugar.punto.texto(), Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis,

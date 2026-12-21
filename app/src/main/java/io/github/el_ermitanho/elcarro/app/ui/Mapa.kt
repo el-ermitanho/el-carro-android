@@ -6,25 +6,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import io.github.el_ermitanho.elcarro.app.R
 import io.github.el_ermitanho.elcarro.app.nucleo.Punto
 import io.github.el_ermitanho.elcarro.app.nucleo.RutaMostrada
+import io.github.el_ermitanho.elcarro.app.ui.tema.ColoresRutas
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polyline
-
-/** Colores de las rutas, en orden (la primera es la más rápida). */
-val ColoresRutas = listOf(
-    Color(0xFF1F6FEB), Color(0xFFD9480F), Color(0xFF2B8A3E), Color(0xFF9C36B5),
-    Color(0xFFE8590C), Color(0xFF0C8599), Color(0xFFC2255C), Color(0xFF5C7CFA),
-    Color(0xFF7048E8), Color(0xFF66A80F),
-)
 
 fun colorRuta(i: Int) = ColoresRutas[i % ColoresRutas.size]
 
@@ -92,7 +86,7 @@ private fun marcador(m: MapView, p: Punto, titulo: String) = Marker(m).apply {
     position = GeoPoint(p.lat, p.lon)
     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
     title = titulo
-    if (titulo == "Salida") icon = icon?.mutate()?.apply { setTint(AColor.parseColor("#1F2A5C")) }
+    if (titulo == "Salida") icon = icon?.mutate()?.apply { setTint(m.context.getColor(R.color.arcanos_noche)) }
 }
 
 /** Mapa del modo «Varias paradas»: la ruta en orden y cada parada con su número. Mantener presionado agrega. */
@@ -182,12 +176,12 @@ private fun circuloNumerado(ctx: android.content.Context, texto: String, hecha: 
     val lado = (30 * d).toInt()
     val bmp = android.graphics.Bitmap.createBitmap(lado, lado, android.graphics.Bitmap.Config.ARGB_8888)
     val c = android.graphics.Canvas(bmp)
-    val fondo = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = if (hecha) AColor.GRAY else AColor.parseColor("#1F2A5C") }
-    val borde = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AColor.parseColor("#F4A582"); style = Paint.Style.STROKE; strokeWidth = 2.5f * d }
+    val fondo = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = if (hecha) AColor.GRAY else ctx.getColor(R.color.arcanos_noche) }
+    val borde = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ctx.getColor(R.color.arcanos_durazno); style = Paint.Style.STROKE; strokeWidth = 2.5f * d }
     c.drawCircle(lado / 2f, lado / 2f, lado / 2f - 2 * d, fondo)
     c.drawCircle(lado / 2f, lado / 2f, lado / 2f - 2 * d, borde)
     val letra = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = AColor.parseColor("#F4A582"); textSize = 14 * d; textAlign = Paint.Align.CENTER
+        color = ctx.getColor(R.color.arcanos_durazno); textSize = 14 * d; textAlign = Paint.Align.CENTER
         typeface = android.graphics.Typeface.DEFAULT_BOLD
     }
     c.drawText(texto, lado / 2f, lado / 2f - (letra.descent() + letra.ascent()) / 2, letra)
